@@ -1,10 +1,12 @@
 # World Interview Explorer
 
-A tablet-first app for interviewing people from around the world at conferences and events. Built by a 13-year-old, for a 13-year-old.
+A tablet-first app for interviewing people from around the world. Use it at conferences, at school, while traveling — anywhere you meet someone with a story to tell.
+
+**Live at [international-interviewer-app.vercel.app](https://international-interviewer-app.vercel.app)**
 
 ## What It Does
 
-You walk up to someone at a conference, open the app on a tablet, and interview them with 10 guided questions about their country and culture. The app saves their answers and photo, drops a pin on a world map, and builds a collection of interviews you can browse and revisit.
+Interview someone with 10 guided questions about their country and culture. The app saves their answers and photo, drops a pin on a world map, and builds a collection of interviews you can browse and revisit.
 
 All data stays on your device. Nothing is uploaded to the cloud.
 
