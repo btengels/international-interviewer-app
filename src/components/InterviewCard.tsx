@@ -4,12 +4,14 @@ import type { Interview } from '../lib/types'
 interface Props {
   interview: Interview
   onClick: () => void
+  questionIndex?: number
 }
 
-export default function InterviewCard({ interview, onClick }: Props) {
+export default function InterviewCard({ interview, onClick, questionIndex = 1 }: Props) {
   const country = COUNTRIES.find(c => c.name === interview.country)
-  const snippet = interview.answers[1]
-    ? interview.answers[1].slice(0, 80) + (interview.answers[1].length > 80 ? '...' : '')
+  const answer = interview.answers[questionIndex] || ''
+  const snippet = answer
+    ? answer.slice(0, 80) + (answer.length > 80 ? '...' : '')
     : ''
 
   return (
