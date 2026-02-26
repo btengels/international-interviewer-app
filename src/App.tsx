@@ -12,6 +12,7 @@ export default function App() {
   const [interviews, setInterviews] = useState<Interview[]>([])
   const [activeView, setActiveView] = useState<ActiveView>('none')
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [editingInterview, setEditingInterview] = useState<Interview | null>(null)
   const importRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -21,9 +22,27 @@ export default function App() {
   const selectedInterview = interviews.find(iv => iv.id === selectedId)
 
   const handleSave = useCallback((interview: Interview) => {
-    setInterviews(prev => [...prev, interview])
+    setInterviews(prev => {
+      const idx = prev.findIndex(iv => iv.id === interview.id)
+      if (idx >= 0) {
+        const next = [...prev]
+        next[idx] = interview
+        return next
+      }
+      return [...prev, interview]
+    })
     setActiveView('none')
+    setEditingInterview(null)
   }, [])
+
+  const handleEdit = useCallback((id: string) => {
+    const interview = interviews.find(iv => iv.id === id)
+    if (interview) {
+      setEditingInterview(interview)
+      setActiveView('form')
+      setSelectedId(null)
+    }
+  }, [interviews])
 
   const handleSelectInterview = useCallback((id: string) => {
     setSelectedId(id)
@@ -100,7 +119,7 @@ export default function App() {
             className="hidden"
           />
           <button
-            onClick={() => setActiveView('form')}
+            onClick={() => { setEditingInterview(null); setActiveView('form') }}
             className="w-11 h-11 flex items-center justify-center bg-sky-500 rounded-xl text-white text-2xl font-bold active:scale-[0.95] transition-transform"
             aria-label="New interview"
           >
@@ -132,7 +151,8 @@ export default function App() {
       {activeView === 'form' && (
         <InterviewForm
           onSave={handleSave}
-          onClose={() => setActiveView('none')}
+          onClose={() => { setActiveView('none'); setEditingInterview(null) }}
+          interview={editingInterview ?? undefined}
         />
       )}
 
@@ -141,6 +161,7 @@ export default function App() {
           interview={selectedInterview}
           onClose={() => { setActiveView('none'); setSelectedId(null) }}
           onDelete={handleDelete}
+          onEdit={handleEdit}
         />
       )}
     </div>

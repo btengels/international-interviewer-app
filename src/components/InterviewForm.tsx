@@ -9,15 +9,16 @@ import type { Interview } from '../lib/types'
 interface Props {
   onSave: (interview: Interview) => void
   onClose: () => void
+  interview?: Interview
 }
 
 type Step = 'country' | 'photo' | number // number = question index
 
-export default function InterviewForm({ onSave, onClose }: Props) {
-  const [step, setStep] = useState<Step>('country')
-  const [country, setCountry] = useState('')
-  const [photo, setPhoto] = useState<string | null>(null)
-  const [answers, setAnswers] = useState<string[]>(Array(QUESTIONS.length).fill(''))
+export default function InterviewForm({ onSave, onClose, interview }: Props) {
+  const [step, setStep] = useState<Step>(interview ? 0 : 'country')
+  const [country, setCountry] = useState(interview?.country ?? '')
+  const [photo, setPhoto] = useState<string | null>(interview?.photo ?? null)
+  const [answers, setAnswers] = useState<string[]>(interview?.answers ?? Array(QUESTIONS.length).fill(''))
   const [saving, setSaving] = useState(false)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
 
@@ -43,16 +44,16 @@ export default function InterviewForm({ onSave, onClose }: Props) {
     if (saving) return
     setSaving(true)
     try {
-      const interview: Interview = {
-        id: crypto.randomUUID(),
+      const saved: Interview = {
+        id: interview?.id ?? crypto.randomUUID(),
         name: answers[0].trim() || 'Unknown',
         country,
         photo,
         answers,
-        createdAt: new Date().toISOString(),
+        createdAt: interview?.createdAt ?? new Date().toISOString(),
       }
-      await saveInterview(interview)
-      onSave(interview)
+      await saveInterview(saved)
+      onSave(saved)
     } finally {
       setSaving(false)
     }

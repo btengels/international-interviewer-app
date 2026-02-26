@@ -8,9 +8,10 @@ interface Props {
   interview: Interview
   onClose: () => void
   onDelete: (id: string) => void
+  onEdit: (id: string) => void
 }
 
-export default function InterviewDetail({ interview, onClose, onDelete }: Props) {
+export default function InterviewDetail({ interview, onClose, onDelete, onEdit }: Props) {
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const country = COUNTRIES.find(c => c.name === interview.country)
@@ -77,8 +78,8 @@ export default function InterviewDetail({ interview, onClose, onDelete }: Props)
           ))}
         </div>
 
-        {/* Delete */}
-        <div className="p-5 border-t border-slate-700">
+        {/* Actions */}
+        <div className="p-5 border-t border-slate-700 flex items-center justify-between">
           {confirmDelete ? (
             <div className="flex items-center gap-3">
               <span className="text-sm text-slate-400">Are you sure?</span>
@@ -102,6 +103,14 @@ export default function InterviewDetail({ interview, onClose, onDelete }: Props)
               className="px-4 py-2 text-red-400 hover:text-red-300 text-sm"
             >
               Delete Interview
+            </button>
+          )}
+          {!confirmDelete && (
+            <button
+              onClick={() => onEdit(interview.id)}
+              className="px-4 py-2 bg-sky-500 rounded-lg text-white text-sm active:scale-[0.98] transition-transform"
+            >
+              Edit
             </button>
           )}
         </div>
